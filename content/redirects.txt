@@ -1,0 +1,29 @@
+# Old URLs from the Notion-hosted site that Google still knows about.
+# The build writes a redirect page at each one. A path ending in a 32-char
+# Notion id goes to the page with that notion_id; otherwise give the target.
+#   <old path>              -> page whose notion_id ends the path
+#   <old path> <new path>   -> explicit target
+about-me about/
+Active-Users-a2a3774021ac488d880e1232fa4334fb
+Baseball-and-Venture-Investing-5ec1e882707d4f81a34ad0e1ad0977ba
+Conducting-an-Orchestra-b6da32bab66d4c69ab88e72e71dca631
+Improper-Calculations-for-Improper-Payments-etc-11a38cc15c5c80a8a128c70de03a958f
+Optionality-is-Better-Than-Negotiation-9197eab48ec6420a87d51e66f33506f6
+Reading-A-Gentleman-in-Moscow-Amor-Towles-30ef81d568ef43f69c41f455b44f720c
+Reading-Commons-Stocks-and-Uncommon-Profits-and-Other-Writings-Philip-A-Fisher-a55d22b6b45040f3b502cace8e44391b
+Reading-Dune-Frank-Herbert-0c7e7e1930f949328aca25dd550eaf3a
+Reading-Free-Coming-of-Age-at-the-End-of-History-Lea-Ypi-934fdb02ae704ef2860f67c5b4acae94
+Reading-Grant-Ron-Chernow-1164696d5572438daf2feafb6caaa114
+Reading-Gulliver-s-Travels-Jonathan-Swift-045bb833ad5940bc8af9bef42b8b623b
+Reading-I-Am-a-Strange-Loop-Douglas-R-Hofstadter-f01e3ffa266d48d5b779252f993b08dc
+Reading-Snow-Falling-on-Cedars-David-Guterson-40b64e4b90b34ab8a629eaebbf9ff0d4
+Reading-Station-Eleven-Emily-St-John-Mandel-c2e0f54f4ac84e90bf643d2755bc4d4d
+Reading-The-Best-Writing-on-Mathematics-2019-Mircea-Pitici-ec8d1125b6e945d1896db921d55d3776
+Reading-The-Crisis-of-The-Early-Italian-Renaissance-Hans-Baron-6dfa4fc208cc471cb0e87b82a9255d07
+Reading-The-Great-Stagnation-Tyler-Cowen-b2c642b23ee74b53ad0c8fc16a2517b3
+Reading-The-Pillars-of-the-Earth-Ken-Follet-fe657957063445589defd1c92af6bc8b
+Reading-The-Psychology-of-Human-Misjudgment-Charles-T-Munger-ab6ee3f9c8574e2487946ab88ff07cf2
+Reading-Tomorrow-and-Tomorrow-and-Tomorrow-Gabrielle-Zevin-db32eb21cf0d45c49b05aff9862958a6
+Reading-Working-Backwards-Insights-Stories-and-Secrets-from-Inside-Amazon-Colin-Bryar-d2ef9149778e4d968450f18bb1c70000
+Reading-World-Without-End-Ken-Follet-4c9ea5acab8746199eac414c70fb34f0
+The-Uneven-Distribution-of-Fulfillment-11a38cc15c5c80eaa698e9e808d6a229

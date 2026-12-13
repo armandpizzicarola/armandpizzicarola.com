@@ -308,6 +308,29 @@ urls = [""] + [p["path"] for p in pages] + ["ramblings/"] + [p["path"] for p in 
 )
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
 
+# Redirects from old Notion-site URLs (content/redirects.txt). GitHub Pages serves
+# /Old-Path from Old-Path.html, so each gets a small page that sends browsers and
+# crawlers on to the new URL.
+REDIRECTS = ROOT / "content/redirects.txt"
+for line in REDIRECTS.read_text().splitlines() if REDIRECTS.exists() else []:
+    line = line.split("#", 1)[0].strip()
+    if not line:
+        continue
+    old, *target = line.split()
+    if target:
+        new = target[0]
+    else:
+        m = re.search(r"([0-9a-f]{32})$", old)
+        new = by_notion.get(m.group(1)) if m else None
+    if not new:
+        print(f"warning: no target for redirect {old}", file=sys.stderr)
+        continue
+    to = html.escape(f"{base}/{new}", quote=True)
+    (OUT / f"{old}.html").write_text(
+        f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Moved</title>\n'
+        f'<link rel="canonical" href="{to}">\n<meta http-equiv="refresh" content="0; url={to}">\n'
+    )
+
 # IndexNow key file: search engines fetch it to check that pings (see indexnow.py) come from us
 if SITE.get("indexnow_key"):
     (OUT / f"{SITE['indexnow_key']}.txt").write_text(SITE["indexnow_key"] + "\n")

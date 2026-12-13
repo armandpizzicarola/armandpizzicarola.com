@@ -308,4 +308,8 @@ urls = [""] + [p["path"] for p in pages] + ["ramblings/"] + [p["path"] for p in 
 )
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
 
+# IndexNow key file: search engines fetch it to check that pings (see indexnow.py) come from us
+if SITE.get("indexnow_key"):
+    (OUT / f"{SITE['indexnow_key']}.txt").write_text(SITE["indexnow_key"] + "\n")
+
 print(f"Built {len(posts)} posts and {len(pages)} pages into {OUT}")

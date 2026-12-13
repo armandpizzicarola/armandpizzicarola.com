@@ -13,6 +13,8 @@ serves the `docs/` folder as-is.
 - `style.css` — the whole design (inlined into every page)
 - `search.js` — the ⌘K search palette; it reads `docs/search.json`, which the build writes
 - `build.py` — builds everything into `docs/` (needs `pip install markdown`)
+- `indexnow.py` — pings IndexNow (Bing etc.) with changed pages; `.github/workflows/indexnow.yml`
+  runs it after each Pages deploy, so publishing needs no extra step
 - `docs/` — generated output. Never edit by hand; always commit it after a build.
 
 ## Publishing a post from Notion
@@ -42,5 +44,5 @@ To update an existing post, find it by `notion_id`, re-fetch, and overwrite the 
 
 - Only publish pages Armand names. Drafts stay in Notion.
 - Post URLs are `/ramblings/<slug>/`. Do not rename a published file; that changes its URL.
-- `custom_domain` in `site.json` is empty while testing on github.io. Set it to
-  `www.armandpizzicarola.com` only when the domain is being switched over.
+- The site is live at `www.armandpizzicarola.com` (`custom_domain` in `site.json`).
+- Do not change `indexnow_key` in `site.json`; engines tie the site to that key.

@@ -1,10 +1,11 @@
 name: IndexNow
 
-# After GitHub Pages finishes deploying, ping IndexNow with the pages that changed.
+# On each push that changes the site, wait for that commit's GitHub Pages deploy,
+# then ping IndexNow with the pages that changed.
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
+    branches: [main]
+    paths: ["docs/**"]
   workflow_dispatch:
     inputs:
       all:
@@ -12,13 +13,31 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   ping:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 2
+      - name: Wait for the Pages deploy of this commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            s=$(gh run list --workflow pages-build-deployment --commit "$GITHUB_SHA" \
+                  --json status,conclusion -q '.[0] | "\(.status)/\(.conclusion)"')
+            echo "pages: ${s:-not started}"
+            case "$s" in
+              completed/success) exit 0 ;;
+              completed/*) echo "Pages deploy failed"; exit 1 ;;
+            esac
+            sleep 15
+          done
+          echo "Timed out waiting for Pages"; exit 1
       - run: python3 indexnow.py ${{ inputs.all && '--all' || '' }}
